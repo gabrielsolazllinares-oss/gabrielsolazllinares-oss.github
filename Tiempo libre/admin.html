@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Admin - Tiempo Extra</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navbar Admin -->
+    <nav class="navbar admin-navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-crown"></i>
+                <span>Panel Admin - Tiempo Extra</span>
+            </div>
+            <div class="nav-user">
+                <span id="adminName">Admin</span>
+                <button class="logout-btn" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i> Salir
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Admin -->
+    <section class="dashboard admin-dashboard">
+        <div class="container">
+            <div class="welcome-section">
+                <h1>Panel de Administración 👑</h1>
+                <p>Gestiona todos los deberes de los estudiantes</p>
+            </div>
+
+            <!-- Estadísticas Generales -->
+            <div class="admin-stats">
+                <div class="stat-card">
+                    <i class="fas fa-tasks"></i>
+                    <div class="stat-info">
+                        <span class="stat-number" id="totalDeberes">0</span>
+                        <span class="stat-label">Total Deberes</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-clock"></i>
+                    <div class="stat-info">
+                        <span class="stat-number" id="pendientes">0</span>
+                        <span class="stat-label">Pendientes</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-spinner"></i>
+                    <div class="stat-info">
+                        <span class="stat-number" id="enProceso">0</span>
+                        <span class="stat-label">En Proceso</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-check-circle"></i>
+                    <div class="stat-info">
+                        <span class="stat-number" id="completados">0</span>
+                        <span class="stat-label">Completados</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filtros -->
+            <div class="admin-filters">
+                <button class="filter-btn active" data-filter="todos">
+                    <i class="fas fa-list"></i> Todos
+                </button>
+                <button class="filter-btn" data-filter="pendiente">
+                    <i class="fas fa-clock"></i> Pendientes
+                </button>
+                <button class="filter-btn" data-filter="en_proceso">
+                    <i class="fas fa-spinner"></i> En Proceso
+                </button>
+                <button class="filter-btn" data-filter="completado">
+                    <i class="fas fa-check-circle"></i> Completados
+                </button>
+            </div>
+
+            <!-- Lista de Deberes -->
+            <div class="admin-deberes-list" id="adminDeberesList">
+                <!-- Los deberes se cargan dinámicamente -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal Ver/Editar Deber -->
+    <div id="modalAdminDeber" class="modal">
+        <div class="modal-content modal-large">
+            <span class="close" id="closeAdminModal">&times;</span>
+            <div id="adminDeberContent">
+                <!-- El contenido se carga dinámicamente -->
+            </div>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>

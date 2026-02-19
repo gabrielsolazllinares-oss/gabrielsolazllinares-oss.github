@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Tiempo Extra</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-clock"></i>
+                <span>Tiempo Extra</span>
+            </div>
+            <div class="nav-user">
+                <span id="userName">Usuario</span>
+                <button class="logout-btn" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i> Salir
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Principal -->
+    <section class="dashboard">
+        <div class="container">
+            <div class="welcome-section">
+                <h1>¡Bienvenido de vuelta! 🎮</h1>
+                <p>¿Qué necesitas hoy?</p>
+            </div>
+
+            <!-- Opciones Principales -->
+            <div class="dashboard-grid">
+                <!-- Encargar Deber -->
+                <div class="dashboard-card" id="encargarDeber">
+                    <div class="card-icon">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <h2>Encargar Deber</h2>
+                    <p>Solicita ayuda con tu tarea ahora mismo</p>
+                    <button class="card-button">
+                        <i class="fas fa-plus-circle"></i> Nueva Solicitud
+                    </button>
+                </div>
+
+                <!-- Suscripciones -->
+                <div class="dashboard-card" id="suscripciones">
+                    <div class="card-icon">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <h2>Suscripciones</h2>
+                    <p>Gestiona tu plan y beneficios</p>
+                    <button class="card-button">
+                        <i class="fas fa-star"></i> Ver Planes
+                    </button>
+                </div>
+
+                <!-- Historial -->
+                <div class="dashboard-card" id="historial">
+                    <div class="card-icon">
+                        <i class="fas fa-history"></i>
+                    </div>
+                    <h2>Historial</h2>
+                    <p>Revisa tus deberes anteriores</p>
+                    <button class="card-button">
+                        <i class="fas fa-list"></i> Ver Historial
+                    </button>
+                </div>
+            </div>
+
+            <!-- Estadísticas Rápidas -->
+            <div class="stats-section">
+                <h3>Tu Progreso</h3>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <i class="fas fa-check-circle"></i>
+                        <div class="stat-info">
+                            <span class="stat-number">12</span>
+                            <span class="stat-label">Deberes Completados</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-clock"></i>
+                        <div class="stat-info">
+                            <span class="stat-number">24h</span>
+                            <span class="stat-label">Tiempo Ahorrado</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-fire"></i>
+                        <div class="stat-info">
+                            <span class="stat-number">7</span>
+                            <span class="stat-label">Días de Racha</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal Encargar Deber -->
+    <div id="modalEncargar" class="modal">
+        <div class="modal-content">
+            <span class="close" data-modal="modalEncargar">&times;</span>
+            <div class="modal-header">
+                <i class="fas fa-book-open"></i>
+                <h2>Encargar Nuevo Deber</h2>
+            </div>
+            <form id="deberForm">
+                <div class="form-group">
+                    <label for="materia">
+                        <i class="fas fa-graduation-cap"></i> Materia
+                    </label>
+                    <select id="materia" required>
+                        <option value="">Selecciona una materia</option>
+                        <option value="matematicas">Matemáticas</option>
+                        <option value="fisica">Física</option>
+                        <option value="quimica">Química</option>
+                        <option value="lengua">Lengua</option>
+                        <option value="ingles">Inglés</option>
+                        <option value="historia">Historia</option>
+                        <option value="otras">Otras</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="descripcion">
+                        <i class="fas fa-edit"></i> Descripción del Deber
+                    </label>
+                    <textarea id="descripcion" rows="5" placeholder="Describe tu deber aquí..." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="urgencia">
+                        <i class="fas fa-exclamation-circle"></i> Urgencia
+                    </label>
+                    <select id="urgencia" required>
+                        <option value="baja">Baja - Tengo varios días</option>
+                        <option value="media">Media - Lo necesito mañana</option>
+                        <option value="alta">Alta - Es para hoy</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="imagenDeber">
+                        <i class="fas fa-image"></i> Adjuntar Imagen (Opcional)
+                    </label>
+                    <div class="file-upload-wrapper">
+                        <input type="file" id="imagenDeber" accept="image/*" multiple>
+                        <label for="imagenDeber" class="file-upload-label">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <span>Haz clic o arrastra imágenes aquí</span>
+                        </label>
+                    </div>
+                    <div id="imagePreview" class="image-preview"></div>
+                </div>
+                <button type="submit" class="login-button">
+                    <i class="fas fa-paper-plane"></i> Enviar Solicitud
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Suscripciones -->
+    <div id="modalSuscripciones" class="modal">
+        <div class="modal-content modal-large">
+            <span class="close" data-modal="modalSuscripciones">&times;</span>
+            <div class="modal-header">
+                <i class="fas fa-crown"></i>
+                <h2>Planes de Suscripción</h2>
+            </div>
+            <div class="current-plan">
+                <p><i class="fas fa-info-circle"></i> Plan Actual: <strong>Básica</strong></p>
+            </div>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <div class="card-header">
+                        <i class="fas fa-book"></i>
+                        <h3>Básica</h3>
+                    </div>
+                    <div class="price">
+                        <span class="amount">5€</span>
+                        <span class="period">/mes</span>
+                    </div>
+                    <ul class="features">
+                        <li><i class="fas fa-check"></i> 1 deber al día</li>
+                        <li><i class="fas fa-check"></i> 1 trabajo al mes</li>
+                        <li><i class="fas fa-check"></i> Soporte estándar</li>
+                    </ul>
+                    <button class="plan-button active-plan">Plan Actual</button>
+                </div>
+
+                <div class="pricing-card featured">
+                    <div class="badge">Recomendado</div>
+                    <div class="card-header">
+                        <i class="fas fa-rocket"></i>
+                        <h3>Pro Max</h3>
+                    </div>
+                    <div class="price">
+                        <span class="amount">10€</span>
+                        <span class="period">/mes</span>
+                    </div>
+                    <ul class="features">
+                        <li><i class="fas fa-check"></i> Ayuda ilimitada</li>
+                        <li><i class="fas fa-check"></i> Trabajos incluidos</li>
+                        <li><i class="fas fa-check"></i> Prioridad en atención</li>
+                        <li><i class="fas fa-check"></i> Acceso 24/7</li>
+                    </ul>
+                    <button class="plan-button featured-button">Mejorar Plan</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Historial -->
+    <div id="modalHistorial" class="modal">
+        <div class="modal-content modal-large">
+            <span class="close" data-modal="modalHistorial">&times;</span>
+            <div class="modal-header">
+                <i class="fas fa-history"></i>
+                <h2>Historial de Deberes</h2>
+            </div>
+            <div class="historial-list">
+                <!-- El historial se carga dinámicamente desde JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>
